@@ -15,7 +15,9 @@ English, Simplified Chinese and Traditional Chinese are supported.
 | Players | Normal/no-penalty revival, own full recovery, teleport and dropped-item recovery |
 | World | Time-of-day presets and whole-team travel to the next-area campfire, summit or Void exit portal |
 
-Host and Client can request item generation, revival and teleport. Self tools
+Host and Client can request item generation and revival. Player teleport is
+Host-only on PEAK 3.1.0 and later, because the game rejects warps sent by
+non-master clients. Self tools
 apply to the local character. Dropped-item recovery requires Host and includes automatic
 unconsciousness/death drops still on the ground; voluntarily discarded items are excluded. Time and team-travel requests are available to Host and Client.
 
