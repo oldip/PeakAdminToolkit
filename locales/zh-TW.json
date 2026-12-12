@@ -101,6 +101,7 @@
   "PlayerCleanseFailed": "本機狀態清除不可用或失敗。",
   "PlayerTeleportTo": "傳送到玩家",
   "PlayerBringHere": "傳送到我這裡",
+  "PlayerTeleportHostOnly": "玩家傳送在新版 PEAK 中只有房主可以發起。",
   "PlayerRequestSubmitted": "已向 {0} 提交請求；請在遊戲中確認結果。",
   "PlayerRequestFailed": "請求不可用或被拒絕；請重新檢查玩家狀態。",
   "SelfTools": "自身工具",

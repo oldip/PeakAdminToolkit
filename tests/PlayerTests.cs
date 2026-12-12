@@ -80,7 +80,11 @@ internal static class PlayerTests
         friend.data.dead = true;
         Check(revive.Request(players[1]) && cleanRevive.Request(players[1]), "client can try both remote revival choices");
         friend.data.dead = false;
-        Check(teleport.RequestTo(players[1]) && teleport.RequestBring(players[1]), "client can try both teleport directions");
+        Check(!teleport.CanRequestTo(players[1]) && !teleport.CanRequestBring(players[1]),
+            "client teleport is denied because the game only accepts host warps");
+        FakeNetwork.IsMasterClient = true;
+        Check(teleport.RequestTo(players[1]) && teleport.RequestBring(players[1]), "host can use both teleport directions");
+        FakeNetwork.IsMasterClient = false;
         self.data.dead = true;
         Check(revive.Request(players[0]) && cleanRevive.Request(players[0]), "client can revive own character");
         self.data.dead = false;
@@ -107,6 +111,8 @@ internal static class PlayerTests
         var missing = new PlayerDirectory(name => name == "Character" ? typeof(FakePlayerCharacterWithoutRevive) : Resolve(name));
         Check(!new PlayerRevive(missing).Available && new PlayerTeleport(missing).Available,
             "missing revive API disables only revive");
+        Check(new PlayerTeleport(new PlayerDirectory(name => name == "Character" ? typeof(FakePlayerCharacterWithHaloWarp) : Resolve(name))).Available,
+            "teleport accepts the current game signature with a trailing PhotonMessageInfo");
         Check(!new PlayerNoPenaltyRevive(missing).Available, "no-penalty revive requires native revive API");
         Check(!new PlayerCleanse(directory, name => null).Available && revive.Available, "missing cleanse API disables only cleanse");
         string reason = FailureReason(new PlayerRevive(missing));
