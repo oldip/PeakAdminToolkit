@@ -20,8 +20,15 @@ namespace PeakAdminToolkit.Players
                 PropertyInfo location = character.GetProperty("Center");
                 if (location == null) throw new MissingMemberException("Character", "Center");
                 Type position = location.PropertyType;
-                MethodInfo method = character.GetMethod("WarpPlayerRPC", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic,
-                    null, new[] { position, typeof(bool) }, null);
+                MethodInfo method = null;
+                foreach (MethodInfo candidate in character.GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic))
+                {
+                    if (candidate.Name != "WarpPlayerRPC" || candidate.ReturnType != typeof(void)) continue;
+                    ParameterInfo[] parameters = candidate.GetParameters();
+                    if (parameters.Length < 2 || parameters[0].ParameterType != position || parameters[1].ParameterType != typeof(bool)) continue;
+                    method = candidate;
+                    break;
+                }
                 if (method == null || method.ReturnType != typeof(void)) throw new MissingMethodException("Character", "WarpPlayerRPC");
                 Available = true;
             }
@@ -34,7 +41,7 @@ namespace PeakAdminToolkit.Players
             try
             {
                 object local = directory.Local();
-                return Available && directory.CanRequestPlayerRpc && directory.IsCurrent(target) && !ReferenceEquals(target.Character, local) &&
+                return Available && directory.CanManage && directory.IsCurrent(target) && !ReferenceEquals(target.Character, local) &&
                     directory.CanSend(moveLocal ? local : target.Character) &&
                     !directory.Dead(local) && !directory.PassedOut(local) &&
                     !directory.Dead(target.Character) && !directory.PassedOut(target.Character);

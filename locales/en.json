@@ -101,6 +101,7 @@
   "PlayerCleanseFailed": "Local cleanse unavailable or failed.",
   "PlayerTeleportTo": "Go to player",
   "PlayerBringHere": "Bring here",
+  "PlayerTeleportHostOnly": "Player teleport can only be started by the host in the current PEAK version.",
   "PlayerRequestSubmitted": "Request submitted for {0}; check the result in game.",
   "PlayerRequestFailed": "Request unavailable or rejected; refresh player state.",
   "SelfTools": "Self tools",

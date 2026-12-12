@@ -38,6 +38,8 @@ namespace PeakAdminToolkit.UI
             if (!teleport.Available) GUILayout.Label(text.Text("PlayerTeleportTo") + " / " + text.Text("PlayerBringHere") + " · " +
                 text.Format("SelfUnavailableReason", teleport.FailureReason), theme.Small);
             if (!directory.CanRequestPlayerRpc) GUILayout.Label(text.Text("PlayerRoomOnly"), theme.Small);
+            if (teleport.Available && directory.CanRequestPlayerRpc && !directory.CanManage)
+                GUILayout.Label(text.Text("PlayerTeleportHostOnly"), theme.Small);
             GUILayout.Label(text.Text("PlayerNoPenaltyScope"), theme.Small);
             GUILayout.Label(text.Text("PlayerFullReviveScope"), theme.Small);
             GUILayout.Label(text.Text("RecoveryScope"), theme.Small);

@@ -21,8 +21,7 @@ namespace PeakAdminToolkit.World
                     target = WorldVoidEndpoint.Find();
                 else
                 {
-                    PropertyInfo instanceProperty = typeof(MapHandler).GetProperty("Instance", BindingFlags.Public | BindingFlags.Static | BindingFlags.FlattenHierarchy);
-                    MapHandler map = instanceProperty == null ? null : instanceProperty.GetValue(null, null) as MapHandler;
+                    MapHandler map = MapHandler.Instance;
                     int index = Array.IndexOf(new[] { "Beach", "Tropics", "Alpine", "Caldera", "TheKiln" }, current);
                     if (map == null || map.segments == null || index < 0 || index >= map.segments.Length)
                         return Fail("Map segment unavailable");
@@ -60,8 +59,7 @@ namespace PeakAdminToolkit.World
 
         private static Transform FindSummitSequence()
         {
-            PropertyInfo instanceProperty = typeof(PeakHandler).GetProperty("Instance", BindingFlags.Public | BindingFlags.Static | BindingFlags.FlattenHierarchy);
-            PeakHandler handler = instanceProperty == null ? null : instanceProperty.GetValue(null, null) as PeakHandler;
+            PeakHandler handler = PeakHandler.Instance;
             return handler && handler.peakSequence ? handler.peakSequence.transform : null;
         }
 

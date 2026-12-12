@@ -100,6 +100,23 @@ internal sealed class FakePlayerCharacterWithoutRevive
     private void RPCA_UnPassOut() { }
     public void WarpPlayerRPC(PlayerVector position, bool poof) { }
 }
+
+internal sealed class FakePlayerCharacterWithHaloWarp
+{
+    public static readonly List<FakePlayerCharacterWithHaloWarp> AllCharacters = new List<FakePlayerCharacterWithHaloWarp>();
+    public static FakePlayerCharacterWithHaloWarp localCharacter = new FakePlayerCharacterWithHaloWarp();
+    public string characterName { get; set; }
+    public bool IsPlayerControlled { get; set; }
+    public bool IsRegisteredToPlayer { get; set; }
+    public bool isBot = false;
+    public FakePlayerData data = new FakePlayerData();
+    public FakePlayerRefs refs = new FakePlayerRefs();
+    public FakePlayerView photonView = new FakePlayerView();
+    public PlayerVector Center { get; set; }
+    public PlayerVector LastLivingPosition { get; set; }
+    private void RPCA_ReviveAtPosition(PlayerVector position, bool applyStatus, int segment) { }
+    private void WarpPlayerRPC(PlayerVector position, bool poof, object halo) { }
+}
 internal enum FakeItemState { Ground, Held, InBackpack }
 internal sealed class FakeItemTransform { public object rotation = new object(); }
 internal sealed class FakeRecoveryItem

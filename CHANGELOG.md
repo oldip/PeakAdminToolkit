@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Support PEAK 3.1.0, which added a trailing `PhotonMessageInfo` parameter to `Character.WarpPlayerRPC` and removed `MapHandler.Instance` and `PeakHandler.Instance` in favor of `Zorro.Core.Singleton<T>.Instance`.
+- Resolve the warp RPC by its first two parameters so both the old and current signatures bind; previously the teleport module reported itself unavailable on 3.1.0.
+- Restore team travel and summit warps by reading the map and summit handlers through the singleton base type.
+- Limit player teleport controls to the Host, because 3.1.0 rejects `WarpPlayerRPC` from non-master senders, and show a localized explanation to Clients.
+
 ## 1.0.1
 
 - Exclude voluntary hand drops and throws from dropped-item recovery by honoring PEAK's automatic-drop flag.
